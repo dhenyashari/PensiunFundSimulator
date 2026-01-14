@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pension Fund & FIRE Simulator</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Chart.js BoxPlot Plugin -->
+    <script src="https://cdn.jsdelivr.net/npm/@sgratzl/chartjs-chart-boxplot@4.2.0/build/index.umd.min.js"></script>
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="https://icons.veryicon.com/png/o/business/bitcoin-icon/trade-1.png">
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <h1>Pension Fund Simulator</h1>
+            <p>Plan your financial independence with data-driven tools.</p>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <button class="tab-btn active" onclick="openTab(event, 'basic-sim')">4% Rule Simulator</button>
+            <button class="tab-btn" onclick="openTab(event, 'portfolio-sim')">Portfolio Allocation</button>
+            <button class="tab-btn" onclick="openTab(event, 'advanced-sim')">Correlated Portfolio Alloc</button>
+            <button class="tab-btn" onclick="openTab(event, 'inflation-viz')">IDN Inflation Viz</button>
+            <button class="tab-btn" onclick="openTab(event, 'fire-calc')">FIRE Calculator</button>
+            <button class="tab-btn" onclick="openTab(event, 'cagr-calc')">CAGR Calculator</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- 1. Basic 4% Rule Simulator -->
+        <section id="basic-sim" class="tab-content active">
+            <h2>Basic 4% Rule Pension Simulator</h2>
+
+            <!-- Info Section -->
+            <div class="info-section">
+                <div class="info-header">
+                    <div class="info-header-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4" />
+                            <path d="M3 5v14a2 2 0 0 0 2 2h16v-5" />
+                            <path d="M18 12a2 2 0 0 0 0 4h4v-4Z" />
+                        </svg>
+                    </div>
+                    <div class="info-header-text">
+                        <h2>Pendi & 4% Rule</h2>
+                        <p>Strategi FIRE untuk Masa Pensiun Dini</p>
+                    </div>
+                </div>
+                <div class="info-body">
+                    <div class="info-title">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            style="color:var(--success)">
+                            <circle cx="12" cy="12" r="10" />
+                            <path d="M12 16v-4" />
+                            <path d="M12 8h.01" />
+                        </svg>
+                        Apa itu 4% Rule?
+                    </div>
+                    <div class="definition-box">
+                        <b>4% Rule</b> adalah strategi penarikan dana pensiun yang dikembangkan oleh William Bengen pada
+                        tahun 1994. Aturan ini menyatakan bahwa Anda dapat menarik <b style="color:var(--success)">4%
+                            dari total aset investasi</b> di tahun pertama pensiun, kemudian menyesuaikan jumlah
+                        penarikan dengan inflasi setiap tahun berikutnya.
+                    </div>
+
+                    <div class="info-cards">
+                        <div class="info-card card-blue">
+                            <span class="card-badge badge-blue">25×</span>
+                            <h4>FIRE Number</h4>
+                            <p>Pengeluaran Tahunan × 25</p>
+                        </div>
+                        <div class="info-card card-green">
+                            <span class="card-badge badge-green">4%</span>
+                            <h4>Safe Withdrawal</h4>
+                            <p>Penarikan aman per tahun</p>
+                        </div>
+                        <div class="info-card card-purple">
+                            <span class="card-badge badge-purple">30+</span>
+                            <h4>Tahun Aman</h4>
+                            <p>Dana bertahan 30+ tahun</p>
+                        </div>
+                    </div>
+
+                    <div class="context-box">
+                        <div class="context-title">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" style="color:#d97706">
+                                <path
+                                    d="M15 14c.2-1 .7-1.7 1.5-2.5 1-1 1.5-2 1.5-3.5 0-2.2-1.8-4-4-4-2.2 0-4 1.8-4 4 0 1.5.5 2.5 1.5 3.5.8.8 1.3 1.5 1.5 2.5" />
+                                <path d="M9 18h6" />
+                                <path d="M10 22h4" />
+                            </svg>
+                            Kenapa 4%? (Konteks Indonesia)
+                        </div>
+                        <ul class="context-list">
+                            <li><b>IHSG</b> return rata-rata ~12-15%/tahun (20 tahun terakhir)</li>
+                            <li><b>Obligasi Pemerintah (SBN)</b> return ~6-8%/tahun</li>
+                            <li><b>Inflasi Indonesia</b> rata-rata ~5-6%/tahun</li>
+                            <li>Dengan portfolio 60% saham + 40% obligasi = return ~10%/tahun</li>
+                            <li>Real return (setelah inflasi): 10% - 5% = <b>5%/tahun</b></li>
+                            <li>4% withdrawal + 1% buffer = dana aman 30+ tahun</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="input-panel">
+                    <h3>Simulation Parameters</h3>
+                    <div class="form-group">
+                        <label for="basic-age">Your Age Now</label>
+                        <input type="number" id="basic-age" value="40">
+                    </div>
+                    <div class="form-group">
+                        <label for="basic-life">Life Expectation</label>
+                        <input type="number" id="basic-life" value="80">
+                    </div>
+                    <div class="form-group">
+                        <label for="basic-initial">Initial Portfolio Value (Rp)</label>
+                        <input type="text" id="basic-initial" value="3.000.000.000" class="format-currency">
+                    </div>
+                    <div class="form-group">
+                        <label for="basic-withdrawal">Monthly Spending (Rp)</label>
+                        <input type="text" id="basic-withdrawal" value="10.000.000" class="format-currency">
+                    </div>
+                    <div class="form-group">
+                        <label for="basic-return">Annual Return of Investment (%)</label>
+                        <input type="number" id="basic-return" value="10.0" step="0.1">
+                    </div>
+                    <div class="form-group">
+                        <label for="basic-volatility">Volatility (Annual ROI)</label>
+                        <input type="number" id="basic-volatility" value="15.0" step="0.1">
+                        <small class="hint">Berdasarkan 4% Rule Portfolio Allocation (60% Stock + 40% Bond)</small>
+                        <small class="hint">source: https://www.casebitcoin.com (Volatility ~15%) </small>
+                    </div>
+                    <div class="form-group">
+                        <label for="basic-inflation">Annual Inflation Rate (%)</label>
+                        <input type="number" id="basic-inflation" value="8.36" step="0.1">
+                    </div>
+                    <div class="form-group">
+                        <label for="basic-inflation-vol">Volatility (Inflation) %</label>
+                        <input type="number" id="basic-inflation-vol" value="4.0" step="0.1">
+                        <small class="hint">berdasarkan calculation di page INFLATION-VIZ </small>
+                        <small class="hint">source: https://www.bi.go.id (Volatility ~3.74%) </small>
+                    </div>
+                    <div class="form-group">
+                        <label for="basic-runs">Number of Simulations</label>
+                        <input type="number" id="basic-runs" value="10000" min="100" max="20000">
+                    </div>
+                    <button class="btn-primary" onclick="runBasicSimulation()">Run Simulation</button>
+                </div>
+                <div class="result-panel">
+                    <h3>Hasil Simulasi</h3>
+                    <div id="simulation-summary-container">
+                        <!-- Summary injected via JS -->
+                        <div class="empty-state-card">
+                            <svg class="empty-state-icon" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                            </svg>
+                            <div class="empty-state-text">Masukkan data dan klik "Run Simulation" untuk melihat hasil
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Model Comparison Container -->
+            <div class="model-comparison-container" id="basic-model-comparison" style="display: none;">
+                <!-- Cross-Sectional Model (Existing) -->
+                <div class="model-section">
+                    <div class="model-label">
+                        📊 Cross-Sectional Model
+                        <span class="model-info-icon"
+                            title="Statistical percentiles at each time point. Shows probability bounds but creates synthetic paths.">ℹ️</span>
+                    </div>
+                    <div class="model-description">
+                        Statistical percentiles at each year. Shows what percentage of scenarios are better/worse at any
+                        point in time.
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="basic-sim-chart"></canvas>
+                    </div>
+
+                    <!-- Scenario Toggle Buttons for Cross-Sectional -->
+                    <div class="scenario-toggle-container" id="basic-scenario-toggle">
+                        <button class="scenario-toggle-btn median active" onclick="toggleBasicScenario('median')"
+                            aria-pressed="true" aria-label="Show median scenario (most possible outcome)">
+                            Most Possible
+                        </button>
+                        <button class="scenario-toggle-btn best" onclick="toggleBasicScenario('best')"
+                            aria-pressed="false" aria-label="Show best case scenario (95th percentile)">
+                            Best Result
+                        </button>
+                        <button class="scenario-toggle-btn worst" onclick="toggleBasicScenario('worst')"
+                            aria-pressed="false" aria-label="Show worst case scenario (5th percentile)">
+                            Worst Result
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Path-Wise Model (New) -->
+                <div class="model-section">
+                    <div class="model-label">
+                        🎯 Path-Wise Model
+                        <span class="model-info-icon"
+                            title="Complete trajectories based on final outcomes. Shows realistic individual investor experience.">ℹ️</span>
+                    </div>
+                    <div class="model-description">
+                        Actual simulation paths with best, median, and worst final balances. Shows realistic volatility
+                        an individual investor experiences.
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="basic-sim-chart-pathwise"></canvas>
+                    </div>
+
+                    <!-- Scenario Toggle Buttons for Path-Wise -->
+                    <div class="scenario-toggle-container" id="basic-scenario-toggle-pathwise">
+                        <button class="scenario-toggle-btn median active"
+                            onclick="toggleBasicScenarioPathWise('median')" aria-pressed="true"
+                            aria-label="Show path with median final outcome">
+                            Median Path
+                        </button>
+                        <button class="scenario-toggle-btn best" onclick="toggleBasicScenarioPathWise('best')"
+                            aria-pressed="false" aria-label="Show path with best final outcome">
+                            Best Path
+                        </button>
+                        <button class="scenario-toggle-btn worst" onclick="toggleBasicScenarioPathWise('worst')"
+                            aria-pressed="false" aria-label="Show path with worst final outcome">
+                            Worst Path
+                        </button>
+                    </div>
+                </div>
+
+
+            </div>
+
+            <!-- Projection Panel Container (New) -->
+            <div id="projection-panel-container"></div>
+
+            <!-- Deviation Table Container (Year-by-Year Breakdown) -->
+            <div id="deviation-table-container"></div>
+
+            <!-- Analisa & Rekomendasi Container (New) -->
+            <div id="analysis-projection-container"></div>
+
+            <!-- Methodology Comparison Panel -->
+            <div class="methodology-panel" role="region" aria-label="Methodology comparison">
+                <h3>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        style="color:var(--text-muted)">
+                        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                        <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                    </svg>
+                    Perbandingan: Cross-Sectional vs Path-Wise
+                </h3>
+                <div class="methodology-grid">
+                    <!-- Method 1: Cross-Sectional -->
+                    <div class="methodology-item">
+                        <div class="methodology-header">
+                            <div class="methodology-icon icon-cross">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <line x1="18" y1="20" x2="18" y2="10"></line>
+                                    <line x1="12" y1="20" x2="12" y2="4"></line>
+                                    <line x1="6" y1="20" x2="6" y2="14"></line>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4>Cross-Sectional</h4>
+                                <div class="methodology-subtitle">Composite / Lapisan Statistik</div>
+                            </div>
+                        </div>
+                        <div class="methodology-content">
+                            <p>
+                                <i>"Di Tahun ke-10, berapa saldo 5% terbawah? Di Tahun ke-20, berapa saldo 5%
+                                    terbawah?"</i>
+                            </p>
+                            <ul class="methodology-list">
+                                <li><b>LOGIKA:</b> Akurat secara Statistik. Mendefinisikan "Kerucut Ketidakpastian"
+                                    (batas risiko) secara tepat di setiap titik waktu.</li>
+                                <li><b>TERBAIK UNTUK:</b> Perencanaan & Batas Aman (Zona Risiko).</li>
+                                <li><b>KELEMAHAN:</b> Jalur Buatan (Artifisial). Garis "Worst Case" terlihat mulus.
+                                    Tidak terlihat seperti grafik pasar saham nyata; terlihat seperti kurva yang halus.
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Method 2: Path-Wise -->
+                    <div class="methodology-item">
+                        <div class="methodology-header">
+                            <div class="methodology-icon icon-path">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4>Path-Wise</h4>
+                                <div class="methodology-subtitle">Whole Trajectory / Real Life</div>
+                            </div>
+                        </div>
+                        <div class="methodology-content">
+                            <p>
+                                <i>"Cari simulasi yang berakhir paling buruk di Tahun ke-30. Tampilkan seluruh riwayat
+                                    dari simulasi tersebut."</i>
+                            </p>
+                            <ul class="methodology-list">
+                                <li><b>LOGIKA:</b> Realistis secara Perilaku. Menunjukkan volatilitas, naik-turun, dan
+                                    "cerita" dari satu orang.</li>
+                                <li><b>TERBAIK UNTUK:</b> Bercerita & Contoh (Ilustrasi volatilitas).</li>
+                                <li><b>KELEMAHAN:</b> Titik Tengah Menyesatkan. Orang yang berakhir paling buruk di
+                                    Tahun ke-30 mungkin kaya di Tahun ke-15 (kemudian jatuh). Menggunakannya sebagai
+                                    "Worst Case" untuk Tahun ke-15 adalah salah secara statistik.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Disclaimer Section (First Page) -->
+            <div class="disclaimer-section" role="region" aria-label="Simulation disclaimer" style="margin-top: 2rem;">
+                <div class="disclaimer-box">
+                    <div class="disclaimer-icon-bg">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="16" x2="12" y2="12"></line>
+                            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                        </svg>
+                    </div>
+                    <div class="disclaimer-content">
+                        <h4>Disclaimer</h4>
+                        <p>Simulasi ini menggunakan <b>4% Rule</b> yang telah disesuaikan dengan kondisi pasar Indonesia
+                            (IHSG ~12-15%/tahun, inflasi ~5%/tahun). Default asumsi: return investasi 8%/tahun, inflasi
+                            5%/tahun. Hasil simulasi bukan jaminan dan hanya untuk tujuan edukasi. Konsultasikan dengan
+                            perencana keuangan profesional untuk keputusan finansial.</p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- 2. Portfolio Allocation Simulator -->
+        <section id="portfolio-sim" class="tab-content">
+            <h2>Portfolio Allocation Simulator</h2>
+
+            <!-- Info Section (New) -->
+            <div class="info-section">
+                <div class="info-header">
+                    <div class="info-header-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path>
+                            <path d="M22 12A10 10 0 0 0 12 2v10z"></path>
+                        </svg>
+                    </div>
+                    <div class="info-header-text">
+                        <h2>Alokasi & Diversifikasi</h2>
+                        <p>Optimalkan Portofolio dengan Asset Mixing</p>
+                    </div>
+                </div>
+                <div class="info-body">
+                    <div class="info-title">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            style="color:var(--primary)">
+                            <line x1="12" y1="20" x2="12" y2="10"></line>
+                            <line x1="18" y1="20" x2="18" y2="4"></line>
+                            <line x1="6" y1="20" x2="6" y2="16"></line>
+                        </svg>
+                        Bagaimana Simulator Ini Bekerja?
+                    </div>
+                    <div class="definition-box">
+                        <b>Alokasi Aset</b> adalah strategi menyeimbangkan risiko dan potensi keuntungan dengan membagi
+                        investasi Anda ke berbagai kategori aset.
+                        Tujuannya bukan sekadar mengejar return tertinggi, tapi mencapai pertumbuhan yang <b>stabil</b>
+                        dalam jangka panjang.
+                        Simulator ini menggunakan metode <b>Monte Carlo</b> untuk memproyeksikan ribuan kemungkinan
+                        skenario masa depan berdasarkan karakteristik historis aset pilihan Anda.
+                    </div>
+
+
+
+                    <!-- New CAGR History Panel (User Requested) -->
+                    <div class="cagr-grid">
+                        <!-- Bitcoin Card -->
+                        <div class="cagr-card cagr-card-orange">
+                            <div class="card-header-row">
+                                <div class="card-icon icon-btc">B</div>
+                                <span class="risk-badge badge-high">High Risk</span>
+                            </div>
+                            <h4>Bitcoin</h4>
+                            <div class="cagr-subtitle">Cryptocurrency #1</div>
+                            <div class="cagr-stat-row">
+                                <span>CAGR 5 tahun:</span>
+                                <span class="stat-val">+18%</span>
+                            </div>
+                            <div class="cagr-stat-row">
+                                <span>CAGR 10 tahun:</span>
+                                <span class="stat-val">+71%</span>
+                            </div>
+                            <div class="cagr-stat-row">
+                                <span>High Risk, High Reward</span>
+                            </div>
+                        </div>
+
+                        <!-- S&P 500 Card -->
+                        <div class="cagr-card cagr-card-green">
+                            <div class="card-header-row">
+                                <div class="card-icon icon-snp">S&P</div>
+                                <span class="risk-badge badge-med">Medium Risk</span>
+                            </div>
+                            <h4>S&P 500</h4>
+                            <div class="cagr-subtitle">US Stock Index</div>
+                            <div class="cagr-stat-row">
+                                <span>CAGR 5 tahun:</span>
+                                <span class="stat-val">+13%</span>
+                            </div>
+                            <div class="cagr-stat-row">
+                                <span>CAGR 10 tahun:</span>
+                                <span class="stat-val">+14%</span>
+                            </div>
+                            <div class="cagr-stat-row">
+                                <span>Pertumbuhan Jangka Panjang</span>
+                            </div>
+                        </div>
+
+                        <!-- Gold Card -->
+                        <div class="cagr-card cagr-card-yellow">
+                            <div class="card-header-row">
+                                <div class="card-icon icon-gold">Au</div>
+                                <span class="risk-badge badge-low">Low Risk</span>
+                            </div>
+                            <h4>Gold (Emas)</h4>
+                            <div class="cagr-subtitle">Safe Haven Asset</div>
+                            <div class="cagr-stat-row">
+                                <span>CAGR 5 tahun:</span>
+                                <span class="stat-val">+19%</span>
+                            </div>
+                            <div class="cagr-stat-row">
+                                <span>CAGR 10 tahun:</span>
+                                <span class="stat-val">+15%</span>
+                            </div>
+                            <div class="cagr-stat-row">
+                                <span>Pelindung Nilai (Hedge)</span>
+                            </div>
+                        </div>
+
+                        <!-- Bond Card (New) -->
+                        <div class="cagr-card cagr-card-blue">
+                            <div class="card-header-row">
+                                <div class="card-icon icon-bond">BND</div>
+                                <span class="risk-badge badge-stable">Stable</span>
+                            </div>
+                            <h4>Obligasi (Bonds)</h4>
+                            <div class="cagr-subtitle">Pendapatan Tetap</div>
+                            <div class="cagr-stat-row">
+                                <span>CAGR 5 tahun:</span>
+                                <span class="stat-val">+5%</span>
+                            </div>
+                            <div class="cagr-stat-row">
+                                <span>CAGR 10 tahun:</span>
+                                <span class="stat-val">+6%</span>
+                            </div>
+                            <div class="cagr-stat-row">
+                                <span>Stabilitas & Pendapatan Tetap</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cagr-table-box">
+                        <div class="cagr-table-title">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                <line x1="8" y1="21" x2="8" y2="3"></line>
+                                <line x1="16" y1="21" x2="16" y2="3"></line>
+                            </svg>
+                            Tabel CAGR (Compound Annual Growth Rate)
+                        </div>
+                        <div style="overflow-x:auto;">
+                            <table class="cagr-clean-table">
+                                <thead>
+                                    <tr>
+                                        <th>Holding</th>
+                                        <th class="col-btc">Bitcoin</th>
+                                        <th style="color:#d97706">Gold</th>
+                                        <th class="col-bond">Obligasi</th>
+                                        <th style="color:#16a34a">S&P 500</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="cagr-table-body">
+                                    <!-- Populated by scripts.js -->
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="table-source">
+                            * Data CAGR berdasarkan historical performance. Sumber: casebitcoin.com
+                        </div>
+                    </div>
+
+
+
+                </div>
+            </div>
+
+            <!-- Main Input Grid: Simulation Parameters (Left) + Asset Allocation (Right) -->
+            <div class="grid-2" role="region" aria-label="Portfolio Simulation Input Parameters">
+                <!-- LEFT PANEL: Simulation Parameters (Duplicated from 4% Rule Simulator) -->
+                <div class="input-panel panel-left">
+                    <h3>Simulation Parameters</h3>
+                    <div class="form-group">
+                        <label for="portfolio-age">Your Age Now</label>
+                        <input type="number" id="portfolio-age" value="40" aria-label="Current age">
+                    </div>
+                    <div class="form-group">
+                        <label for="portfolio-life">Life Expectation</label>
+                        <input type="number" id="portfolio-life" value="80" aria-label="Life expectancy in years">
+                    </div>
+                    <div class="form-group">
+                        <label for="alloc-initial">Initial Portfolio Value (Rp)</label>
+                        <input type="text" id="alloc-initial" value="3.000.000.000" class="format-currency"
+                            aria-label="Initial portfolio value in Rupiah">
+                    </div>
+                    <div class="form-group">
+                        <label for="alloc-withdrawal">Monthly Spending (Rp)</label>
+                        <input type="text" id="alloc-withdrawal" value="10.000.000" class="format-currency"
+                            aria-label="Monthly spending amount in Rupiah">
+                    </div>
+                    <div class="form-group">
+                        <label for="portfolio-inflation">Annual Inflation Rate (%)</label>
+                        <input type="number" id="portfolio-inflation" value="8.36" step="0.1"
+                            aria-label="Expected annual inflation rate">
+                        <small class="hint">Berdasarkan rata-rata inflasi Indonesia</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="portfolio-inflation-vol">Volatility (Inflation) %</label>
+                        <input type="number" id="portfolio-inflation-vol" value="4.0" step="0.1"
+                            aria-label="Inflation volatility percentage">
+                        <small class="hint">Berdasarkan calculation di page INFLATION-VIZ (Volatility ~3.74%)</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="portfolio-runs">Number of Simulations</label>
+                        <input type="number" id="portfolio-runs" value="10000" min="100" max="20000"
+                            aria-label="Number of Monte Carlo simulation runs">
+                    </div>
+                </div>
+
+                <!-- RIGHT PANEL: Asset Allocation Inputs -->
+                <div class="input-panel panel-right">
+                    <h3>Asset Allocation (%)</h3>
+                    <div class="form-group">
+                        <label for="alloc-bitcoin">Bitcoin (High Vol, High Return)</label>
+                        <input type="number" id="alloc-bitcoin" value="5" class="alloc-input"
+                            aria-label="Bitcoin allocation percentage">
+                    </div>
+                    <div class="form-group">
+                        <label for="alloc-stock">Stocks (S&P 500)</label>
+                        <input type="number" id="alloc-stock" value="55" class="alloc-input"
+                            aria-label="Stock allocation percentage">
+                    </div>
+                    <div class="form-group">
+                        <label for="alloc-obligation">Obligations (Bonds)</label>
+                        <input type="number" id="alloc-obligation" value="30" class="alloc-input"
+                            aria-label="Bond allocation percentage">
+                    </div>
+                    <div class="form-group">
+                        <label for="alloc-gold">Commodity (Gold)</label>
+                        <input type="number" id="alloc-gold" value="10" class="alloc-input"
+                            aria-label="Gold allocation percentage">
+                    </div>
+                    <div class="total-check" id="alloc-total" role="status" aria-live="polite">Total: 100%</div>
+
+                    <button class="btn-primary" onclick="runPortfolioSimulation()"
+                        aria-label="Run portfolio Monte Carlo simulation">
+                        Run Simulation
+                    </button>
+
+                    <!-- Metrics Cards: Calculated Portfolio Metrics -->
+                    <div class="metrics" style="margin-top: 1.5rem;">
+                        <div class="metric-card metric-card-blue">
+                            <h4>Exp. Return</h4>
+                            <div id="port-exp-return" class="metric-value">--%</div>
+                        </div>
+                        <div class="metric-card metric-card-green">
+                            <h4>Exp. Volatility</h4>
+                            <div id="port-exp-vol" class="metric-value">--%</div>
+                        </div>
+                        <div class="metric-card metric-card-purple">
+                            <h4>Success Rate</h4>
+                            <div id="port-success-rate" class="metric-value">--%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Panel (Full Width) -->
+            <div class="result-panel layout-full-width" role="region" aria-label="Portfolio Simulation Results">
+                <h3>Hasil Simulasi Portfolio</h3>
+                <div id="portfolio-simulation-summary-container" aria-live="polite">
+                    <!-- Summary injected via JS -->
+                    <div class="empty-state-card">
+                        <svg class="empty-state-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor" stroke-width="1.5">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                        </svg>
+                        <div class="empty-state-text">Masukkan data dan klik "Run Simulation" untuk melihat hasil
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Model Comparison Container -->
+            <div class="model-comparison-container" id="portfolio-model-comparison" style="display: none;">
+                <!-- Cross-Sectional Model (Existing) -->
+                <div class="model-section">
+                    <div class="model-label">
+                        📊 Cross-Sectional Model
+                        <span class="model-info-icon"
+                            title="Statistical percentiles at each time point. Shows probability bounds but creates synthetic paths.">ℹ️</span>
+                    </div>
+                    <div class="model-description">
+                        Statistical percentiles at each year. Shows what percentage of scenarios are better/worse at any
+                        point in time.
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="portfolio-sim-chart"></canvas>
+                    </div>
+
+                    <!-- Scenario Toggle Buttons for Cross-Sectional -->
+                    <div class="scenario-toggle-container" id="portfolio-scenario-toggle">
+                        <button class="scenario-toggle-btn median active" onclick="togglePortfolioScenario('median')"
+                            aria-pressed="true" aria-label="Show median scenario (most possible outcome)">
+                            Most Possible
+                        </button>
+                        <button class="scenario-toggle-btn best" onclick="togglePortfolioScenario('best')"
+                            aria-pressed="false" aria-label="Show best case scenario (95th percentile)">
+                            Best Result
+                        </button>
+                        <button class="scenario-toggle-btn worst" onclick="togglePortfolioScenario('worst')"
+                            aria-pressed="false" aria-label="Show worst case scenario (5th percentile)">
+                            Worst Result
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Path-Wise Model (New) -->
+                <div class="model-section">
+                    <div class="model-label">
+                        🎯 Path-Wise Model
+                        <span class="model-info-icon"
+                            title="Complete trajectories based on final outcomes. Shows realistic individual investor experience.">ℹ️</span>
+                    </div>
+                    <div class="model-description">
+                        Actual simulation paths with best, median, and worst final balances. Shows realistic volatility
+                        an individual investor experiences.
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="portfolio-sim-chart-pathwise"></canvas>
+                    </div>
+
+                    <!-- Scenario Toggle Buttons for Path-Wise -->
+                    <div class="scenario-toggle-container" id="portfolio-scenario-toggle-pathwise">
+                        <button class="scenario-toggle-btn median active"
+                            onclick="togglePortfolioScenarioPathWise('median')" aria-pressed="true"
+                            aria-label="Show path with median final outcome">
+                            Median Path
+                        </button>
+                        <button class="scenario-toggle-btn best" onclick="togglePortfolioScenarioPathWise('best')"
+                            aria-pressed="false" aria-label="Show path with best final outcome">
+                            Best Path
+                        </button>
+                        <button class="scenario-toggle-btn worst" onclick="togglePortfolioScenarioPathWise('worst')"
+                            aria-pressed="false" aria-label="Show path with worst final outcome">
+                            Worst Path
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Projection Panel Container (Dynamic Injection) -->
+            <div id="portfolio-projection-panel-container" role="region" aria-label="Five-year portfolio projections">
+            </div>
+
+            <!-- Deviation Table Container (Dynamic Injection) -->
+            <div id="portfolio-deviation-table-container" role="region" aria-label="Year-by-year portfolio breakdown">
+            </div>
+
+            <!-- Analysis Container (Dynamic Injection) -->
+            <div id="portfolio-analysis-container" role="region" aria-label="Portfolio analysis and recommendations">
+            </div>
+
+            <!-- Disclaimer Section -->
+            <div class="disclaimer-section" role="region" aria-label="Risk warning and disclaimer">
+                <!-- Methodology Comparison Panel (Duplicated) -->
+                <div class="methodology-panel" role="region" aria-label="Methodology comparison"
+                    style="margin-bottom: 2rem; margin-top: 0;">
+                    <h3>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            style="color:var(--text-muted)">
+                            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                        </svg>
+                        Perbandingan: Cross-Sectional vs Path-Wise
+                    </h3>
+                    <div class="methodology-grid">
+                        <!-- Method 1: Cross-Sectional -->
+                        <div class="methodology-item">
+                            <div class="methodology-header">
+                                <div class="methodology-icon icon-cross">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <line x1="18" y1="20" x2="18" y2="10"></line>
+                                        <line x1="12" y1="20" x2="12" y2="4"></line>
+                                        <line x1="6" y1="20" x2="6" y2="14"></line>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4>Cross-Sectional</h4>
+                                    <div class="methodology-subtitle">Composite / Lapisan Statistik</div>
+                                </div>
+                            </div>
+                            <div class="methodology-content">
+                                <p>
+                                    <i>"Di Tahun ke-10, berapa saldo 5% terbawah? Di Tahun ke-20, berapa saldo 5%
+                                        terbawah?"</i>
+                                </p>
+                                <ul class="methodology-list">
+                                    <li><b>LOGIKA:</b> Akurat secara Statistik. Mendefinisikan "Kerucut Ketidakpastian"
+                                        (batas risiko) secara tepat di setiap titik waktu.</li>
+                                    <li><b>TERBAIK UNTUK:</b> Perencanaan & Batas Aman (Zona Risiko).</li>
+                                    <li><b>KELEMAHAN:</b> Jalur Buatan (Artifisial). Garis "Worst Case" terlihat mulus.
+                                        Tidak terlihat seperti grafik pasar saham nyata; terlihat seperti kurva yang
+                                        halus.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Method 2: Path-Wise -->
+                        <div class="methodology-item">
+                            <div class="methodology-header">
+                                <div class="methodology-icon icon-path">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4>Path-Wise</h4>
+                                    <div class="methodology-subtitle">Whole Trajectory / Real Life</div>
+                                </div>
+                            </div>
+                            <div class="methodology-content">
+                                <p>
+                                    <i>"Cari simulasi yang berakhir paling buruk di Tahun ke-30. Tampilkan seluruh
+                                        riwayat dari simulasi tersebut."</i>
+                                </p>
+                                <ul class="methodology-list">
+                                    <li><b>LOGIKA:</b> Realistis secara Perilaku. Menunjukkan volatilitas, naik-turun,
+                                        dan "cerita" dari satu orang.</li>
+                                    <li><b>TERBAIK UNTUK:</b> Bercerita & Contoh (Ilustrasi volatilitas).</li>
+                                    <li><b>KELEMAHAN:</b> Titik Tengah Menyesatkan. Orang yang berakhir paling buruk di
+                                        Tahun ke-30 mungkin kaya di Tahun ke-15 (kemudian jatuh). Menggunakannya sebagai
+                                        "Worst Case" untuk Tahun ke-15 adalah salah secara statistik.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Risk Warning Box -->
+                <div class="risk-warning-box">
+                    <div class="warning-icon-bg">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path
+                                d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z">
+                            </path>
+                            <line x1="12" y1="9" x2="12" y2="13"></line>
+                            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                        </svg>
+                    </div>
+                    <div class="warning-content">
+                        <h4>Peringatan Risiko</h4>
+                        <ul>
+                            <li><b>Bitcoin:</b> Volatilitas sangat tinggi, bisa turun 50-80% dalam waktu singkat</li>
+                            <li><b>Gold:</b> Relatif stabil tapi pertumbuhan moderat</li>
+                            <li><b>S&P 500:</b> Risiko pasar dan nilai tukar USD/IDR</li>
+                            <li>CAGR historis <b>BUKAN jaminan</b> return di masa depan</li>
+                            <li>Diversifikasi selalu direkomendasikan - jangan taruh semua di satu aset</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Disclaimer Box -->
+                <div class="disclaimer-box">
+                    <div class="disclaimer-icon-bg">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="16" x2="12" y2="12"></line>
+                            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                        </svg>
+                    </div>
+                    <div class="disclaimer-content">
+                        <h4>Disclaimer</h4>
+                        <p>Simulasi ini menggunakan data CAGR historis dari <b>casebitcoin.com</b>. Past performance
+                            does not guarantee future results. Investasi mengandung risiko, termasuk risiko kehilangan
+                            modal. Konsultasikan dengan penasihat keuangan profesional sebelum mengambil keputusan
+                            investasi.</p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- 6. Correlated Portfolio Allocation Simulator (GBM + Correlation) -->
+        <section id="advanced-sim" class="tab-content">
+            <h2>Correlated Portfolio Allocation (GBM + Cholesky Decomposition)</h2>
+
+            <!-- Info Section -->
+            <div class="info-section">
+                <div class="info-header">
+                    <div class="info-header-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                        </svg>
+                    </div>
+                    <div class="info-header-text">
+                        <h2>Correlated Portfolio Allocation</h2>
+                        <p>Simulasi Portfolio dengan Korelasi Aset (Geometric Brownian Motion + Cholesky Decomposition)
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="info-body">
+                <div class="info-title">Metode Geometric Brownian Motion (GBM)</div>
+                <div class="definition-box">
+                    Metode ini menggunakan <b>Geometric Brownian Motion (GBM)</b> dengan <b>Cholesky
+                        Decomposition</b>
+                    untuk mensimulasikan harga aset yang saling berkorelasi.
+                    GBM adalah model standar industri yang menggunakan distribusi log-normal untuk memastikan
+                    harga aset tidak pernah negatif dan memperhitungkan <b>volatility drag</b> (efek pengurangan
+                    return akibat volatilitas tinggi).
+                </div>
+            </div>
+
+            <!-- Matrix Viz & CAGR Grid -->
+            <div class="matrix-viz-box"
+                style="margin-top:1rem; padding: 1rem; background: #fff; border-radius: 8px; border: 1px solid #e2e8f0; box-shadow:0 1px 2px rgba(0,0,0,0.05);">
+                <h4 style="margin-top:0; color:#1e293b; font-size:1rem; margin-bottom:0.5rem;">Correlation
+                    Matrix Used</h4>
+                <div style="overflow-x:auto;">
+                    <table style="width:100%; border-collapse: collapse; font-size:0.9rem;">
+                        <thead>
+                            <tr style="background:#f1f5f9; text-align:center;">
+                                <th style="padding:0.5rem; border:1px solid #cbd5e1;">Asset</th>
+                                <th style="padding:0.5rem; border:1px solid #cbd5e1; color:#f59e0b;">BTC</th>
+                                <th style="padding:0.5rem; border:1px solid #cbd5e1; color:#16a34a;">Stock</th>
+                                <th style="padding:0.5rem; border:1px solid #cbd5e1; color:#2563eb;">Bond</th>
+                                <th style="padding:0.5rem; border:1px solid #cbd5e1; color:#d97706;">Gold</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adv-correlation-body" style="text-align:center;">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Duplicated CAGR Grid -->
+            <div class="cagr-grid" style="margin-top: 1.5rem;">
+                <!-- Bitcoin Card -->
+                <div class="cagr-card cagr-card-orange">
+                    <div class="card-header-row">
+                        <div class="card-icon icon-btc">B</div>
+                        <span class="risk-badge badge-high">High Risk</span>
+                    </div>
+                    <h4>Bitcoin</h4>
+                    <div class="cagr-subtitle">Cryptocurrency #1</div>
+                    <div class="cagr-stat-row">
+                        <span>CAGR 5 tahun:</span>
+                        <span class="stat-val">+18%</span>
+                    </div>
+                    <div class="cagr-stat-row">
+                        <span>CAGR 10 tahun:</span>
+                        <span class="stat-val">+71%</span>
+                    </div>
+                </div>
+
+                <!-- S&P 500 Card -->
+                <div class="cagr-card cagr-card-green">
+                    <div class="card-header-row">
+                        <div class="card-icon icon-snp">S&P</div>
+                        <span class="risk-badge badge-med">Medium Risk</span>
+                    </div>
+                    <h4>S&P 500</h4>
+                    <div class="cagr-subtitle">US Stock Index</div>
+                    <div class="cagr-stat-row">
+                        <span>CAGR 5 tahun:</span>
+                        <span class="stat-val">+13%</span>
+                    </div>
+                    <div class="cagr-stat-row">
+                        <span>CAGR 10 tahun:</span>
+                        <span class="stat-val">+14%</span>
+                    </div>
+                </div>
+
+                <!-- Gold Card -->
+                <div class="cagr-card cagr-card-yellow">
+                    <div class="card-header-row">
+                        <div class="card-icon icon-gold">Au</div>
+                        <span class="risk-badge badge-low">Low Risk</span>
+                    </div>
+                    <h4>Gold</h4>
+                    <div class="cagr-subtitle">Safe Haven Asset</div>
+                    <div class="cagr-stat-row">
+                        <span>CAGR 5 tahun:</span>
+                        <span class="stat-val">+19%</span>
+                    </div>
+                    <div class="cagr-stat-row">
+                        <span>CAGR 10 tahun:</span>
+                        <span class="stat-val">+15%</span>
+                    </div>
+                </div>
+
+                <!-- Bond Card -->
+                <div class="cagr-card cagr-card-blue">
+                    <div class="card-header-row">
+                        <div class="card-icon icon-bond">BND</div>
+                        <span class="risk-badge badge-stable">Stable</span>
+                    </div>
+                    <h4>Obligasi</h4>
+                    <div class="cagr-subtitle">Pendapatan Tetap</div>
+                    <div class="cagr-stat-row">
+                        <span>CAGR 5 tahun:</span>
+                        <span class="stat-val">+5%</span>
+                    </div>
+                    <div class="cagr-stat-row">
+                        <span>CAGR 10 tahun:</span>
+                        <span class="stat-val">+6%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CAGR Table Box (Duplicated from Portfolio Allocation) -->
+            <div class="cagr-table-box">
+                <div class="cagr-table-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="8" y1="21" x2="8" y2="3"></line>
+                        <line x1="16" y1="21" x2="16" y2="3"></line>
+                    </svg>
+                    Tabel CAGR (Compound Annual Growth Rate)
+                </div>
+                <div style="overflow-x:auto;">
+                    <table class="cagr-clean-table">
+                        <thead>
+                            <tr>
+                                <th>Holding</th>
+                                <th class="col-btc">Bitcoin</th>
+                                <th style="color:#d97706">Gold</th>
+                                <th class="col-bond">Obligasi</th>
+                                <th style="color:#16a34a">S&P 500</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adv-cagr-table-body">
+                            <!-- Populated by scripts.js -->
+                        </tbody>
+                    </table>
+                </div>
+                <div class="table-source">
+                    * Data CAGR berdasarkan historical performance. Sumber: casebitcoin.com
+                </div>
+            </div>
+
+            </div>
+            </div>
+
+            <!-- Main Input Grid -->
+            <div class="grid-2">
+                <!-- LEFT PANEL -->
+                <div class="input-panel panel-left">
+                    <h3>Simulation Parameters</h3>
+                    <div class="form-group">
+                        <label for="adv-age">Your Age Now</label>
+                        <input type="number" id="adv-age" value="40">
+                    </div>
+                    <div class="form-group">
+                        <label for="adv-life">Life Expectation</label>
+                        <input type="number" id="adv-life" value="80">
+                    </div>
+                    <div class="form-group">
+                        <label for="adv-initial">Initial Portfolio Value (Rp)</label>
+                        <input type="text" id="adv-initial" value="3.000.000.000" class="format-currency">
+                    </div>
+                    <div class="form-group">
+                        <label for="adv-withdrawal">Monthly Spending (Rp)</label>
+                        <input type="text" id="adv-withdrawal" value="10.000.000" class="format-currency">
+                    </div>
+                    <div class="form-group">
+                        <label for="adv-inflation">Annual Inflation Rate (%)</label>
+                        <input type="number" id="adv-inflation" value="8.36" step="0.1">
+                    </div>
+                    <div class="form-group">
+                        <label for="adv-inflation-vol">Inflation Volatility (%)</label>
+                        <input type="number" id="adv-inflation-vol" value="4.0" step="0.1">
+                    </div>
+                    <div class="form-group">
+                        <label for="adv-runs">Number of Simulations</label>
+                        <input type="number" id="adv-runs" value="10000" min="100" max="20000">
+                    </div>
+                </div>
+
+                <!-- RIGHT PANEL -->
+                <div class="input-panel panel-right">
+                    <h3>Asset Allocation (%)</h3>
+                    <div class="form-group">
+                        <label for="adv-bitcoin">Bitcoin (High Volatility)</label>
+                        <input type="number" id="adv-bitcoin" value="5" class="alloc-input">
+                    </div>
+                    <div class="form-group">
+                        <label for="adv-stock">Stocks (S&P 500)</label>
+                        <input type="number" id="adv-stock" value="55" class="alloc-input">
+                    </div>
+                    <div class="form-group">
+                        <label for="adv-obligation">Obligations (Bonds)</label>
+                        <input type="number" id="adv-obligation" value="30" class="alloc-input">
+                    </div>
+                    <div class="form-group">
+                        <label for="adv-gold">Commodity (Gold)</label>
+                        <input type="number" id="adv-gold" value="10" class="alloc-input">
+                    </div>
+                    <div class="total-check" id="adv-total" role="status">Total: 100%</div>
+
+                    <button class="btn-primary" onclick="runAdvancedPortfolioSimulation()">Run Advanced
+                        Simulation</button>
+
+                    <!-- Metrics Cards -->
+                    <div class="metrics" style="margin-top: 1.5rem;">
+                        <div class="metric-card metric-card-blue">
+                            <h4>Exp. Return</h4>
+                            <div id="adv-exp-return" class="metric-value">--%</div>
+                        </div>
+                        <div class="metric-card metric-card-green">
+                            <h4>Exp. Volatility</h4>
+                            <div id="adv-exp-vol" class="metric-value">--%</div>
+                        </div>
+                        <div class="metric-card metric-card-purple">
+                            <h4>Success Rate</h4>
+                            <div id="adv-success-rate" class="metric-value">--%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Panel (Full Width) -->
+            <div class="result-panel layout-full-width" role="region"
+                aria-label="Advanced Portfolio Simulation Results">
+                <h3>Hasil Simulasi Advanced (GBM)</h3>
+                <div id="adv-summary-container" aria-live="polite">
+                    <!-- Summary injected via JS -->
+                    <div class="empty-state-card">
+                        <svg class="empty-state-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor" stroke-width="1.5">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                        </svg>
+                        <div class="empty-state-text">Masukkan data dan klik "Run Advanced Simulation" untuk melihat
+                            hasil
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Model Comparison Container -->
+            <div class="model-comparison-container" id="adv-model-comparison" style="display: none;">
+                <!-- Cross-Sectional Model (Existing) -->
+                <div class="model-section">
+                    <div class="model-label">
+                        📊 Cross-Sectional Model
+                        <span class="model-info-icon"
+                            title="Statistical percentiles at each time point. Shows probability bounds but creates synthetic paths.">ℹ️</span>
+                    </div>
+                    <div class="model-description">
+                        Statistical percentiles at each year. Shows what percentage of scenarios are better/worse at any
+                        point in time.
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="adv-sim-chart"></canvas>
+                    </div>
+
+                    <!-- Scenario Toggle Buttons for Cross-Sectional -->
+                    <div class="scenario-toggle-container" id="adv-scenario-toggle">
+                        <button class="scenario-toggle-btn median active" onclick="toggleAdvancedScenario('median')"
+                            aria-pressed="true" aria-label="Show median scenario (most possible outcome)">
+                            Most Possible
+                        </button>
+                        <button class="scenario-toggle-btn best" onclick="toggleAdvancedScenario('best')"
+                            aria-pressed="false" aria-label="Show best case scenario (95th percentile)">
+                            Best Result
+                        </button>
+                        <button class="scenario-toggle-btn worst" onclick="toggleAdvancedScenario('worst')"
+                            aria-pressed="false" aria-label="Show worst case scenario (5th percentile)">
+                            Worst Result
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Path-Wise Model (New) -->
+                <div class="model-section">
+                    <div class="model-label">
+                        🎯 Path-Wise Model
+                        <span class="model-info-icon"
+                            title="Complete trajectories based on final outcomes. Shows realistic individual investor experience.">ℹ️</span>
+                    </div>
+                    <div class="model-description">
+                        Actual simulation paths with best, median, and worst final balances. Shows realistic volatility
+                        an individual investor experiences.
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="adv-sim-chart-pathwise"></canvas>
+                    </div>
+
+                    <!-- Scenario Toggle Buttons for Path-Wise -->
+                    <div class="scenario-toggle-container" id="adv-scenario-toggle-pathwise">
+                        <button class="scenario-toggle-btn median active"
+                            onclick="toggleAdvancedScenarioPathWise('median')" aria-pressed="true"
+                            aria-label="Show path with median final outcome">
+                            Median Path
+                        </button>
+                        <button class="scenario-toggle-btn best" onclick="toggleAdvancedScenarioPathWise('best')"
+                            aria-pressed="false" aria-label="Show path with best final outcome">
+                            Best Path
+                        </button>
+                        <button class="scenario-toggle-btn worst" onclick="toggleAdvancedScenarioPathWise('worst')"
+                            aria-pressed="false" aria-label="Show path with worst final outcome">
+                            Worst Path
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Projection Panel Container (Dynamic Injection) -->
+            <div id="adv-projection-panel-container" role="region" aria-label="Five-year portfolio projections"></div>
+
+            <!-- Deviation Table Container (Dynamic Injection) -->
+            <div id="adv-deviation-table-container" role="region" aria-label="Year-by-year portfolio breakdown"></div>
+
+            <!-- Analysis Container (Dynamic Injection) -->
+            <div id="adv-analysis-container" role="region" aria-label="Portfolio analysis and recommendations"></div>
+
+            <!-- Methodology Comparison Box -->
+            <div class="info-section" style="margin-top: 2rem;" role="region" aria-label="Methodology comparison">
+                <div class="info-header">
+                    <div class="info-header-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                    </div>
+                    <div class="info-header-text">
+                        <h2>Mengapa Hasil Berbeda dengan Simulasi Sederhana?</h2>
+                        <p>Perbandingan Metode: Simple Monte Carlo vs Geometric Brownian Motion</p>
+                    </div>
+                </div>
+                <div class="info-body">
+                    <table class="comparison-table" style="width:100%; border-collapse: collapse; margin: 1.5rem 0;">
+                        <thead>
+                            <tr style="background-color: #f8fafc; border-bottom: 2px solid #e2e8f0;">
+                                <th style="padding: 12px; text-align: left; font-weight: 700;">Aspek</th>
+                                <th style="padding: 12px; text-align: left; font-weight: 700;">Simulasi
+                                    Sederhana<br>(Page 1 & 2)</th>
+                                <th style="padding: 12px; text-align: left; font-weight: 700;">Advanced (GBM +
+                                    Cholesky)<br>(Page 3)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="border-bottom: 1px solid #e2e8f0;">
+                                <td style="padding: 12px;"><strong>Metode</strong></td>
+                                <td style="padding: 12px;">Simple Monte Carlo</td>
+                                <td style="padding: 12px;">Geometric Brownian Motion (GBM)</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #e2e8f0;">
+                                <td style="padding: 12px;"><strong>Formula Return</strong></td>
+                                <td style="padding: 12px;"><code>R = μ + σ×Z</code> (Arithmetic)</td>
+                                <td style="padding: 12px;"><code>R = exp((μ-0.5σ²) + σ×Z)</code> (Geometric)</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #e2e8f0;">
+                                <td style="padding: 12px;"><strong>Distribusi Harga</strong></td>
+                                <td style="padding: 12px;">Normal</td>
+                                <td style="padding: 12px;">Log-Normal (realistic)</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #e2e8f0;">
+                                <td style="padding: 12px;"><strong>Harga Negatif</strong></td>
+                                <td style="padding: 12px;">⚠️ Secara teori mungkin</td>
+                                <td style="padding: 12px;">✅ Tidak mungkin (realistic)</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #e2e8f0;">
+                                <td style="padding: 12px;"><strong>Volatility Drag</strong></td>
+                                <td style="padding: 12px;">❌ Tidak diperhitungkan</td>
+                                <td style="padding: 12px;">✅ Diperhitungkan via Itô correction</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #e2e8f0;">
+                                <td style="padding: 12px;"><strong>Korelasi Antar Aset</strong></td>
+                                <td style="padding: 12px;">❌ Independen</td>
+                                <td style="padding: 12px;">✅ Correlated (Cholesky)</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #e2e8f0;">
+                                <td style="padding: 12px;"><strong>Standar Industri</strong></td>
+                                <td style="padding: 12px;">Untuk quick estimates</td>
+                                <td style="padding: 12px;">✅ Pension funds, option pricing</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #e2e8f0;">
+                                <td style="padding: 12px;"><strong>Estimasi</strong></td>
+                                <td style="padding: 12px;">Optimistic</td>
+                                <td style="padding: 12px;">Conservative (realistic)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="definition-box"
+                        style="margin-top: 1.5rem; background-color: #f0f9ff; border-left: 4px solid #3b82f6;">
+                        <h4 style="margin-top: 0;">💡 Key Insight: Volatility Drag (Itô Correction)</h4>
+                        <p>GBM menggunakan term <code>-0.5σ²</code> yang disebut <strong>Itô correction</strong>. Ini
+                            memperhitungkan fakta bahwa aset dengan volatilitas tinggi memiliki <strong>median return
+                                lebih rendah</strong> dari expected return-nya.</p>
+
+                        <p><strong>Contoh Bitcoin:</strong></p>
+                        <ul>
+                            <li>Expected Return: 30% per tahun</li>
+                            <li>Volatility: 115% per tahun</li>
+                            <li>Drift Adjustment: -0.5 × (1.15)² = <strong>-66%</strong></li>
+                            <li>Median Growth Rate: 30% - 66% = <strong>-36% per tahun</strong></li>
+                        </ul>
+
+                        <p>Artinya, meskipun Bitcoin memiliki expected return 30%, <strong>median trajectory</strong>
+                            sebenarnya negatif karena volatilitas yang ekstrem. Ini adalah <strong>behaviour nyata di
+                                pasar</strong> yang tidak tertangkap oleh Simple Monte Carlo.</p>
+                    </div>
+
+                    <div class="definition-box"
+                        style="margin-top: 1rem; background-color: #fef3c7; border-left: 4px solid #f59e0b;">
+                        <h4 style="margin-top: 0;">📊 Rekomendasi Penggunaan</h4>
+                        <ul>
+                            <li><strong>Page 1 & 2 (Simple MC):</strong> Gunakan untuk <em>quick estimates</em> dan
+                                pemahaman dasar. Hasil lebih optimistic.</li>
+                            <li><strong>Page 3 (GBM + Cholesky):</strong> Gunakan untuk <em>rigorous planning</em> dan
+                                keputusan finansial penting. Hasil lebih realistic dan konservatif.</li>
+                        </ul>
+                        <p style="margin-bottom: 0;"><strong>💼 Best Practice:</strong> Jika GBM menunjukkan portfolio
+                            Anda aman, maka confidence level Anda tinggi. Jika borderline, pertimbangkan untuk
+                            menurunkan withdrawal rate atau meningkatkan alokasi aset stabil (bonds).</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Disclaimer Section -->
+            <div class="disclaimer-section" role="region" aria-label="Risk warning and disclaimer">
+                <!-- Methodology Comparison Panel (Duplicated) -->
+                <div class="methodology-panel" role="region" aria-label="Methodology comparison"
+                    style="margin-bottom: 2rem; margin-top: 0;">
+                    <h3>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            style="color:var(--text-muted)">
+                            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                        </svg>
+                        Perbandingan: Cross-Sectional vs Path-Wise
+                    </h3>
+                    <div class="methodology-grid">
+                        <!-- Method 1: Cross-Sectional -->
+                        <div class="methodology-item">
+                            <div class="methodology-header">
+                                <div class="methodology-icon icon-cross">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <line x1="18" y1="20" x2="18" y2="10"></line>
+                                        <line x1="12" y1="20" x2="12" y2="4"></line>
+                                        <line x1="6" y1="20" x2="6" y2="14"></line>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4>Cross-Sectional</h4>
+                                    <div class="methodology-subtitle">Composite / Lapisan Statistik</div>
+                                </div>
+                            </div>
+                            <div class="methodology-content">
+                                <p>
+                                    <i>"Di Tahun ke-10, berapa saldo 5% terbawah? Di Tahun ke-20, berapa saldo 5%
+                                        terbawah?"</i>
+                                </p>
+                                <ul class="methodology-list">
+                                    <li><b>LOGIKA:</b> Akurat secara Statistik. Mendefinisikan "Kerucut Ketidakpastian"
+                                        (batas risiko) secara tepat di setiap titik waktu.</li>
+                                    <li><b>TERBAIK UNTUK:</b> Perencanaan & Batas Aman (Zona Risiko).</li>
+                                    <li><b>KELEMAHAN:</b> Jalur Buatan (Artifisial). Garis "Worst Case" terlihat mulus.
+                                        Tidak terlihat seperti grafik pasar saham nyata; terlihat seperti kurva yang
+                                        halus.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Method 2: Path-Wise -->
+                        <div class="methodology-item">
+                            <div class="methodology-header">
+                                <div class="methodology-icon icon-path">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4>Path-Wise</h4>
+                                    <div class="methodology-subtitle">Whole Trajectory / Real Life</div>
+                                </div>
+                            </div>
+                            <div class="methodology-content">
+                                <p>
+                                    <i>"Cari simulasi yang berakhir paling buruk di Tahun ke-30. Tampilkan seluruh
+                                        riwayat dari simulasi tersebut."</i>
+                                </p>
+                                <ul class="methodology-list">
+                                    <li><b>LOGIKA:</b> Realistis secara Perilaku. Menunjukkan volatilitas, naik-turun,
+                                        dan "cerita" dari satu orang.</li>
+                                    <li><b>TERBAIK UNTUK:</b> Bercerita & Contoh (Ilustrasi volatilitas).</li>
+                                    <li><b>KELEMAHAN:</b> Titik Tengah Menyesatkan. Orang yang berakhir paling buruk di
+                                        Tahun ke-30 mungkin kaya di Tahun ke-15 (kemudian jatuh). Menggunakannya sebagai
+                                        "Worst Case" untuk Tahun ke-15 adalah salah secara statistik.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Risk Warning Box -->
+                <div class="risk-warning-box">
+                    <div class="warning-icon-bg">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path
+                                d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z">
+                            </path>
+                            <line x1="12" y1="9" x2="12" y2="13"></line>
+                            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                        </svg>
+                    </div>
+                    <div class="warning-content">
+                        <h4>Peringatan Risiko (Advanced Model)</h4>
+                        <ul>
+                            <li><b>GBM & Cholesky:</b> Simulasi ini menggunakan <b>Geometric Brownian Motion</b>,
+                                model standar industri yang menghasilkan distribusi log-normal. Model ini lebih
+                                konservatif
+                                karena memperhitungkan <b>volatility drag</b> (aset dengan volatilitas tinggi memiliki
+                                median return lebih rendah). Hasil yang lebih rendah dibanding simulasi sederhana adalah
+                                <b>normal dan diharapkan</b>.
+                            </li>
+                            <li><b>Correlation:</b> Korelasi antar aset tidak selalu stabil dan bisa berubah drastis
+                                saat krisis (semua aset bisa jatuh bersamaan).</li>
+                            <li><b>Bitcoin:</b> Aset dengan volatilitas ekstrem.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Disclaimer Box -->
+                <div class="disclaimer-box">
+                    <div class="disclaimer-icon-bg">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="16" x2="12" y2="12"></line>
+                            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                        </svg>
+                    </div>
+                    <div class="disclaimer-content">
+                        <h4>Disclaimer</h4>
+                        <p>Simulasi ini hanya alat bantu edukasi. Hasil masa lalu tidak menjamin kinerja masa depan.
+                            Konsultasikan dengan profesional sebelum berinvestasi.</p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- 3. FIRE Calculator -->
+        <section id="fire-calc" class="tab-content">
+            <h2>FIRE Calculator (25x Rule)</h2>
+            <div class="grid-2">
+                <div class="input-panel">
+                    <h3>Your Expenses</h3>
+                    <div class="form-group">
+                        <label for="fire-monthly-expenses">Monthly Expenses (Rp)</label>
+                        <input type="text" id="fire-monthly-expenses" value="10.000.000" class="format-currency">
+                    </div>
+                    <div class="form-group">
+                        <label for="fire-current-savings">Current Savings (Rp)</label>
+                        <input type="text" id="fire-current-savings" value="500.000.000" class="format-currency">
+                    </div>
+                    <div class="form-group">
+                        <label for="fire-annual-savings">Annual Savings Contribution (Rp)</label>
+                        <input type="text" id="fire-annual-savings" value="100.000.000" class="format-currency">
+                    </div>
+                    <div class="form-group">
+                        <label for="fire-roi">Exp. Investment Return (%)</label>
+                        <input type="number" id="fire-roi" value="7">
+                    </div>
+                    <button class="btn-primary" onclick="calculateFIRE()">Calculate FIRE</button>
+                </div>
+                <div class="result-panel centered-content">
+                    <div class="fire-result">
+                        <h3>Your FIRE Number</h3>
+                        <div id="fire-number" class="big-number">Rp3,000,000,000</div>
+                        <p id="fire-status">You are --% of the way there.</p>
+                        <p id="fire-time">Estimated time to FIRE: -- years</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Inflation Visualization -->
+        <section id="inflation-viz" class="tab-content">
+            <h2>Indonesia Inflation Visualization (1969-2025)</h2>
+            <div class="grid-1">
+                <div class="chart-container large-chart">
+                    <canvas id="inflation-chart"></canvas>
+                </div>
+                <div class="metrics-row" id="inflation-metrics">
+                    <!-- Metrics injected by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. CAGR Calculator -->
+        <section id="cagr-calc" class="tab-content">
+            <h2>CAGR Calculator</h2>
+            <div class="grid-2">
+                <div class="input-panel">
+                    <h3>Investment Growth</h3>
+                    <div class="form-group">
+                        <label for="cagr-start">Starting Value (Rp)</label>
+                        <input type="text" id="cagr-start" value="10.000.000" class="format-currency">
+                    </div>
+                    <div class="form-group">
+                        <label for="cagr-end">Ending Value (Rp)</label>
+                        <input type="text" id="cagr-end" value="25.000.000" class="format-currency">
+                    </div>
+                    <div class="form-group">
+                        <label for="cagr-years">Number of Years</label>
+                        <input type="number" id="cagr-years" value="5">
+                    </div>
+                    <button class="btn-primary" onclick="calculateCAGR()">Calculate CAGR</button>
+                </div>
+                <div class="result-panel centered-content">
+                    <div class="cagr-result">
+                        <h3>Compound Annual Growth Rate</h3>
+                        <div id="cagr-result-value" class="big-number">--%</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Pension Fund Simulator &copy; 2026. Based on 4% Rule (Bengen) & Historical Data.</p>
+    </footer>
+
+    <script src="scripts.js"></script>
+</body>
+
+</html>
